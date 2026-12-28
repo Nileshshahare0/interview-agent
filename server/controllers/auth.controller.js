@@ -1,4 +1,4 @@
-import genToken from "../config/token"
+import genToken from "../config/token.js"
 import User from "../models/user_model.js"
 
 export const googleAuth = async(req , res)=>{
