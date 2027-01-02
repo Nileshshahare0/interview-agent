@@ -4,10 +4,14 @@ import axios from "axios";
 
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
+import { useDispatch } from "react-redux";
+import { setUserData } from "./redux/userSlice";
 
 export const ServerUrl = "http://localhost:8000";
 
 function App() {
+
+  const dispatch = useDispatch()
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -16,17 +20,18 @@ function App() {
           { withCredentials: true }
         );
 
-        console.log(result.data);
+        dispatch(setUserData(result.data))
 
       } catch (error) {
          console.log("Status:", error.response?.status);
          console.log("Backend Error:", error.response?.data);
          console.log("Error Message:", error.message);
+         dispatch(setUserData(null))
       }
     };
 
     getUser();
-  }, []);
+  }, [dispatch]);
 
   return (
     <Routes>
